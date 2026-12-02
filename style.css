@@ -1,0 +1,215 @@
+
+:root {
+  --bg: #101014;
+  --card: #1b1b23;
+  --gold: #f5c451;
+  --text: #f5f5f5;
+  --muted: #aaaab5;
+  --border: #34343e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #30251b 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(27, 27, 35, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar h1 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.container {
+  width: min(100% - 32px, 480px);
+  margin: 65px auto;
+}
+
+.auth-card {
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px #0005;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.auth-card h2 {
+  color: var(--gold);
+  font-size: 28px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  color: var(--text);
+  background: #111116;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#submitBtn {
+  margin-top: 10px;
+  color: #17130a;
+  background: var(--gold);
+}
+
+#submitBtn:hover {
+  background: #ffda78;
+}
+
+#logoutBtn {
+  color: var(--text);
+  background: #33333d;
+}
+
+.switch-text {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.text-button {
+  padding: 4px;
+  color: var(--gold);
+  background: transparent;
+}
+
+#message {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#dashboard {
+  padding: 28px;
+  background: var(--card);
+  border-radius: 16px;
+}
+
+#dashboard h2 {
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 22px;
+  }
+
+  .navbar h1 {
+    font-size: 19px;
+  }
+.movie-form,
+.movie-list {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.movie-form h3,
+.movie-list h3 {
+  color: var(--gold);
+}
+
+#movieForm textarea,
+#movieForm select {
+  width: 100%;
+  padding: 13px;
+  color: var(--text);
+  background: #111116;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+
+#saveMovieBtn {
+  background: var(--gold);
+  color: #17130a;
+}
+
+#cancelEditBtn {
+  background: #34343e;
+  color: white;
+}
+
+.movie-card {
+  margin-top: 14px;
+  padding: 18px;
+  background: #111116;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.movie-card h4 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+.movie-card button {
+  margin: 5px 5px 0 0;
+}
+
+.edit-movie-btn {
+  background: #34343e;
+  color: white;
+}
+
+.delete-movie-btn {
+  background: #8f3030;
+  color: white;
+}
+}

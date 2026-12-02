@@ -1,0 +1,112 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Watchlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>🎬 Movie Watchlist</h1>
+    <button id="logoutBtn" class="hidden">Logout</button>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="auth-card">
+      <h2 id="formTitle">Welcome Back</h2>
+      <p>Sign in to manage your personal movie collection.</p>
+
+      <form id="authForm">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="At least 6 characters"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        >
+
+        <button type="submit" id="submitBtn">Login</button>
+      </form>
+
+      <p id="message" role="status"></p>
+
+      <p class="switch-text">
+        <span id="switchLabel">Don't have an account?</span>
+        <button type="button" id="switchBtn" class="text-button">
+          Sign Up
+        </button>
+      </p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+  <h2>Your Personal Cinema 🍿</h2>
+  <p id="welcomeMessage"></p>
+
+  <div class="movie-form">
+    <h3 id="movieFormTitle">Add a Movie 🎬</h3>
+
+    <form id="movieForm">
+      <label for="movieTitle">Movie Title</label>
+      <input
+        type="text"
+        id="movieTitle"
+        placeholder="Enter movie name"
+        required
+      >
+
+      <label for="movieRating">Rating (out of 5)</label>
+<input
+  type="number"
+  id="movieRating"
+  min="0"
+  max="5"
+  step="0.1"
+  placeholder="e.g. 4.5"
+  required
+>
+
+      <label for="movieNotes">Notes</label>
+      <textarea
+        id="movieNotes"
+        placeholder="Write your thoughts about the movie"
+        rows="3"
+      ></textarea>
+
+      <label for="movieStatus">Watch Status</label>
+      <select id="movieStatus" required>
+        <option value="Want to Watch">Want to Watch</option>
+        <option value="Watching">Watching</option>
+        <option value="Watched">Watched</option>
+      </select>
+
+      <button type="submit" id="saveMovieBtn">Save Movie</button>
+      <button type="button" id="cancelEditBtn" class="hidden">
+        Cancel Edit
+      </button>
+    </form>
+
+    <p id="movieMessage" role="status"></p>
+  </div>
+
+  <div class="movie-list">
+    <h3>My Movies 🍿</h3>
+    <div id="moviesList"></div>
+  </div>
+</section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
