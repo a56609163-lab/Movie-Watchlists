@@ -1,112 +1,183 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Watchlist</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track the movies you want to watch, are watching, and have watched.">
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar">
-    <h1>🎬 Movie Watchlist</h1>
-    <button id="logoutBtn" class="hidden">Logout</button>
-  </header>
 
-  <main class="container">
-    <section id="authSection" class="auth-card">
-      <h2 id="formTitle">Welcome Back</h2>
-      <p>Sign in to manage your personal movie collection.</p>
+    <header class="topbar">
+        <a href="#" class="logo">🎬 Movie<span>Watchlist</span></a>
+        <div id="userInfo" class="user-info hidden">
+            <span id="userEmail"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+    </header>
 
-      <form id="authForm">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
+    <main class="container">
 
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="At least 6 characters"
-          autocomplete="current-password"
-          minlength="6"
-          required
-        >
+        <!-- Login and Signup -->
+        <section id="authSection" class="auth-layout">
+            <div class="welcome-panel">
+                <span class="cinema-icon">🎬</span>
+                <h1>Your Personal Cinema</h1>
+                <p>Keep track of the movies you want to watch and the ones you have already enjoyed.</p>
+                <div class="welcome-tags">
+                    <span>⭐ Rate Movies</span>
+                    <span>📝 Add Notes</span>
+                    <span>🍿 Track Progress</span>
+                </div>
+            </div>
 
-        <button type="submit" id="submitBtn">Login</button>
-      </form>
+            <div class="auth-card">
+                <h2 id="authTitle">Welcome Back!</h2>
+                <p id="authSubtitle" class="muted">Login to your account</p>
 
-      <p id="message" role="status"></p>
+                <form id="loginForm">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email"
+                           autocomplete="email" required>
 
-      <p class="switch-text">
-        <span id="switchLabel">Don't have an account?</span>
-        <button type="button" id="switchBtn" class="text-button">
-          Sign Up
-        </button>
-      </p>
-    </section>
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password"
+                           autocomplete="current-password" required>
 
-    <section id="dashboard" class="hidden">
-  <h2>Your Personal Cinema 🍿</h2>
-  <p id="welcomeMessage"></p>
+                    <button type="submit" class="btn btn-primary full-width">Login</button>
+                </form>
 
-  <div class="movie-form">
-    <h3 id="movieFormTitle">Add a Movie 🎬</h3>
+                <form id="signupForm" class="hidden">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email"
+                           autocomplete="email" required>
 
-    <form id="movieForm">
-      <label for="movieTitle">Movie Title</label>
-      <input
-        type="text"
-        id="movieTitle"
-        placeholder="Enter movie name"
-        required
-      >
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword"
+                           placeholder="Create a password (at least 6 characters)"
+                           autocomplete="new-password" minlength="6" required>
 
-      <label for="movieRating">Rating (out of 5)</label>
-<input
-  type="number"
-  id="movieRating"
-  min="0"
-  max="5"
-  step="0.1"
-  placeholder="e.g. 4.5"
-  required
->
+                    <button type="submit" class="btn btn-primary full-width">Create Account</button>
+                </form>
 
-      <label for="movieNotes">Notes</label>
-      <textarea
-        id="movieNotes"
-        placeholder="Write your thoughts about the movie"
-        rows="3"
-      ></textarea>
+                <p id="authMessage" class="message" aria-live="polite"></p>
 
-      <label for="movieStatus">Watch Status</label>
-      <select id="movieStatus" required>
-        <option value="Want to Watch">Want to Watch</option>
-        <option value="Watching">Watching</option>
-        <option value="Watched">Watched</option>
-      </select>
+                <p class="auth-switch">
+                    <span id="switchText">Don't have an account?</span>
+                    <button type="button" id="switchAuthBtn" class="text-btn">Sign Up</button>
+                </p>
+            </div>
+        </section>
 
-      <button type="submit" id="saveMovieBtn">Save Movie</button>
-      <button type="button" id="cancelEditBtn" class="hidden">
-        Cancel Edit
-      </button>
-    </form>
+        <!-- Movie Dashboard -->
+        <section id="dashboard" class="hidden">
 
-    <p id="movieMessage" role="status"></p>
-  </div>
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">YOUR MOVIE COLLECTION</p>
+                    <h1>Welcome Back! 🍿</h1>
+                    <p class="muted">Your movies, your ratings, your memories.</p>
+                </div>
 
-  <div class="movie-list">
-    <h3>My Movies 🍿</h3>
-    <div id="moviesList"></div>
-  </div>
-</section>
-  </main>
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>🎬</span>
+                        <p>Total Movies</p>
+                        <h2 id="totalMovies">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>✅</span>
+                        <p>Watched</p>
+                        <h2 id="watchedMovies">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>⭐</span>
+                        <p>Average Rating</p>
+                        <h2 id="averageRating">0.0</h2>
+                    </div>
+                </div>
+            </div>
 
-  <script type="module" src="app.js"></script>
+            <div class="dashboard-grid">
+
+                <!-- Add/Edit Movie Form -->
+                <section class="panel form-panel">
+                    <h2 id="movieFormTitle">➕ Add a Movie</h2>
+                    <p class="muted">Save your favourite movie details.</p>
+
+                    <form id="movieForm">
+                        <label for="movieTitle">Movie Title *</label>
+                        <input type="text" id="movieTitle" placeholder="Enter movie name"
+                               maxlength="100" required>
+
+                        <label for="movieRating">Rating (0–5) *</label>
+                        <select id="movieRating" required>
+                            <option value="5">⭐ 5 / 5</option>
+                            <option value="4">⭐ 4 / 5</option>
+                            <option value="3">⭐ 3 / 5</option>
+                            <option value="2">⭐ 2 / 5</option>
+                            <option value="1">⭐ 1 / 5</option>
+                            <option value="0">⭐ 0 / 5</option>
+                        </select>
+
+                        <label for="movieStatus">Watch Status *</label>
+                        <select id="movieStatus" required>
+                            <option value="Want to Watch">Want to Watch</option>
+                            <option value="Watching">Watching</option>
+                            <option value="Watched">Watched</option>
+                        </select>
+
+                        <label for="movieNotes">Personal Notes (Optional)</label>
+                        <textarea id="movieNotes" rows="4" maxlength="500"
+                                  placeholder="Write your thoughts about this movie..."></textarea>
+
+                        <button type="submit" id="saveMovieBtn" class="btn btn-primary full-width">
+                            💾 Save Movie
+                        </button>
+
+                        <button type="button" id="cancelEditBtn" class="btn btn-outline full-width hidden">
+                            Cancel Edit
+                        </button>
+                    </form>
+
+                    <p id="movieMessage" class="message" aria-live="polite"></p>
+                </section>
+
+                <!-- Movie List -->
+                <section class="panel movies-panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>🎞️ My Movies</h2>
+                            <p class="muted">Your personal watchlist</p>
+                        </div>
+
+                        <div class="toolbar">
+                            <input type="search" id="searchInput" placeholder="Search by title"
+                                   aria-label="Search movies by title">
+                            <select id="filterStatus" aria-label="Filter by watch status">
+                                <option value="all">All statuses</option>
+                                <option value="Want to Watch">Want to Watch</option>
+                                <option value="Watching">Watching</option>
+                                <option value="Watched">Watched</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="moviesList" class="movies-list">
+                        <p class="empty-state">Loading your movies...</p>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🔥 Powered by Firebase</p>
+        <p>Movie Watchlist © 2026 | Keep Watching! ❤️</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
 </body>
 </html>
